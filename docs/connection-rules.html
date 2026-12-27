@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection rules and limits of the Binance announcement feed | Binance Announcement Feed</title>
+<meta name="description" content="Limits, keepalive, reconnects and errors.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/connection-rules">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Connection rules and limits of the Binance announcement feed | Binance Announcement Feed">
+<meta property="og:description" content="Limits, keepalive, reconnects and errors.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/connection-rules">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules" class="on" aria-current="page">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules" class="on" aria-current="page">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Connection rules</h1>
+<p class="lead">Limits, keepalive, reconnects and errors.</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody><tr><td>Address</td><td><code>wss://52.197.167.76:8765</code></td></tr><tr><td>Time to send the token</td><td>10 seconds</td></tr><tr><td>IP addresses per token</td><td>1</td></tr><tr><td>Connections per token</td><td>2</td></tr><tr><td>Keepalive</td><td>Once an hour</td></tr><tr><td>WebSocket PING</td><td>Not answered</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<ul><li><strong>1 IP per token.</strong> The token is locked to the IP of the first connection. Any other IP is refused until all connections of that token are closed.</li><li><strong>2 connections per token</strong> at the same time. A third is refused.</li><li><strong>Tokens expire.</strong> Expired tokens are removed once a day: the connection gets <code>{"type": "expired"}</code> and is closed. Renew with <a href="https://t.me/BinanceAnnouncementFeed">@BinanceAnnouncementFeed</a> before your expiry date.</li></ul>
+<h2 id="keepalive-and-pings">Keepalive and pings</h2>
+<ul><li><strong>Keepalive:</strong> the server sends <code>{"type": "keepalive"}</code> once an hour, to everyone at the same time. After you connect you may wait up to an hour for the first one, so do not use it to check that the connection is alive.</li><li><strong>Ping:</strong> the server does <strong>not</strong> answer WebSocket PING frames. Turn off your client's automatic ping (<code>ping_interval=None</code> in Python <code>websockets</code>), otherwise it will close the connection every ~40 seconds.</li></ul>
+<h2 id="reconnecting">Reconnecting</h2>
+<p>Reconnect after an unexpected close, and wait longer after each failed try: 1 s, 2 s, 5 s, up to 60 s.</p>
+<div class="hint danger">
+<p><strong>Abusive reconnection behavior will result in a permanent ban with no refund.</strong></p>
+</div>
+<h2 id="errors">Errors</h2>
+<p>The server closes the TCP connection at once, without a WebSocket close frame and without a reason, when:</p>
+<ul><li>the token is wrong or expired,</li><li>the token is in use from another IP,</li><li>the token already has two open connections.</li></ul>
+<p>Your client will show this as a connection error.</p>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

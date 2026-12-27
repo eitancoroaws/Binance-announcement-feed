@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start: connect to the Binance announcement WebSocket | Binance Announcement Feed</title>
+<meta name="description" content="From token to first message in four steps.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/quick-start">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quick start: connect to the Binance announcement WebSocket | Binance Announcement Feed">
+<meta property="og:description" content="From token to first message in four steps.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/quick-start">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start" class="on" aria-current="page">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start" class="on" aria-current="page">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Quick start</h1>
+<p class="lead">From token to first message in four steps.</p>
+<ol class="steps">
+<li>
+<h2 id="get-a-token">Get a token</h2>
+<p>Contact <a href="https://t.me/BinanceAnnouncementFeed">@BinanceAnnouncementFeed</a> on Telegram.</p>
+</li>
+<li>
+<h2 id="connect">Connect</h2>
+<p>Open a secure WebSocket connection to:</p>
+<pre><code class="">wss://52.197.167.76:8765</code></pre>
+<p>The endpoint is a raw IP address, so turn off hostname and certificate checks in your client. The <a href="code-examples">code examples</a> show how.</p>
+</li>
+<li>
+<h2 id="send-your-token">Send your token</h2>
+<p>Send it as the first message, as plain text, within <strong>10 seconds</strong>. A connection that stays silent longer is closed.</p>
+<pre><code class="python">await ws.send("YOUR_TOKEN")</code></pre>
+</li>
+<li>
+<h2 id="read-the-messages">Read the messages</h2>
+<p>Each message is one JSON object. Look at its <code>type</code>: an announcement has <code>"type": "announcement"</code>.</p>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Binance Will Delist ALPACA, PDA, VIB, WING on 2025-05-02",
+  "symbols": ["ALPACA", "PDA", "VIB", "WING"]
+}</code></pre>
+</li>
+</ol>
+<div class="hint warning">
+<p><strong>Turn off automatic pings.</strong> The server does not answer WebSocket PING frames, so a client that sends them will think the connection is dead and close it. In Python <code>websockets</code>, use <code>ping_interval=None</code>.</p>
+</div>
+<p class="btns"><a class="btn primary" href="code-examples">Copy a working example</a> <a class="btn secondary" href="connection-rules">Read the connection rules</a></p>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

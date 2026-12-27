@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binance listing alerts by WebSocket | Binance Announcement Feed</title>
+<meta name="description" content="Binance new listing alerts by WebSocket, for bots and traders.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/binance-listing-alerts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binance listing alerts by WebSocket | Binance Announcement Feed">
+<meta property="og:description" content="Binance new listing alerts by WebSocket, for bots and traders.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/binance-listing-alerts">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts" class="on" aria-current="page">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts" class="on" aria-current="page">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Binance listing alerts</h1>
+<p class="lead">Binance new listing alerts by WebSocket, for bots and traders.</p>
+<p>Get a WebSocket message the moment Binance announces a new spot listing, with the title and the coin's symbol, ready for a trading bot.</p>
+<p class="btns"><a class="btn primary" href="https://t.me/BinanceAnnouncementFeed">Get a token</a> <a class="btn secondary" href="pricing">See the prices</a></p>
+<h2 id="what-you-receive">What you receive</h2>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Binance Will List Monad (MON) with Seed Tag Applied",
+  "symbols": ["MON"]
+}</code></pre>
+<p>The symbol comes without <code>USDT</code>, so your bot adds the quote currency it trades.</p>
+<h2 id="which-listing-titles-to-look-for">Which listing titles to look for</h2>
+<div class="scroll"><table><thead><tr><th>Title</th><th>Symbols</th></tr></thead><tbody><tr><td>Binance Will List Monad (MON) with Seed Tag Applied</td><td><code>["MON"]</code></td></tr><tr><td>Binance Will List Predict (PREDICT) with Seed Tag Applied</td><td><code>["PREDICT"]</code></td></tr><tr><td>Binance Will List Hyperliquid (HYPE) with Seed Tag Applied</td><td><code>["HYPE"]</code></td></tr></tbody></table></div>
+<p>Binance puts a Seed Tag on newer, riskier coins. New spot listings now usually carry it in the title.</p>
+<h2 id="react-only-to-listings-in-python">React only to listings in Python</h2>
+<pre><code class="python">def on_message(msg):
+    if msg.get("type") != "announcement":
+        return
+    title = msg.get("title", "")
+    if title.startswith("Binance Will List") and msg["symbols"]:
+        print("NEW LISTING", msg["symbols"], title)</code></pre>
+<p>The full message format is in <a href="messages">Messages</a>, and ready-to-run clients are in <a href="code-examples">Code examples</a>.</p>
+<h2 id="questions">Questions</h2>
+<details>
+<summary>Is a futures launch the same as a listing?</summary>
+<p>No. A spot listing and a futures launch are two announcements with different titles, often at different times. See <a href="binance-futures-launch-alerts">Binance futures launch alerts</a>.</p>
+</details>
+<details>
+<summary>Can I try it for free?</summary>
+<p>Yes. The speed trial is free for 7 days: it sends a signal the moment an announcement is detected, without the title. The titles are also free to read on our Telegram channel, <a href="https://t.me/Binance_Announcement_Feed">t.me/Binance_Announcement_Feed</a>.</p>
+</details>
+<div class="hint info">
+<p>We are an independent service, not affiliated with Binance. Nothing here is financial advice.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binance HODLer airdrop alerts by WebSocket | Binance Announcement Feed</title>
+<meta name="description" content="New Binance HODLer Airdrops projects by WebSocket.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/binance-hodler-airdrop-alerts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binance HODLer airdrop alerts by WebSocket | Binance Announcement Feed">
+<meta property="og:description" content="New Binance HODLer Airdrops projects by WebSocket.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/binance-hodler-airdrop-alerts">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts" class="on" aria-current="page">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts" class="on" aria-current="page">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Binance HODLer airdrop alerts</h1>
+<p class="lead">New Binance HODLer Airdrops projects by WebSocket.</p>
+<p>Get a WebSocket message the moment Binance introduces a new HODLer Airdrops project, with the token's symbol.</p>
+<p class="btns"><a class="btn primary" href="https://t.me/BinanceAnnouncementFeed">Get a token</a> <a class="btn secondary" href="pricing">See the prices</a></p>
+<h2 id="what-you-receive">What you receive</h2>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Introducing OpenGradient (OPG) on Binance HODLer Airdrops! Earn OPG With Retroactive BNB Simple Earn Subscriptions",
+  "symbols": ["OPG"]
+}</code></pre>
+<h2 id="why-traders-follow-these-titles">Why traders follow these titles</h2>
+<p>HODLer Airdrops give free tokens to users who held BNB in Binance Earn products in the past. The announcement also tells when Binance will list the token, so it is often the first official sign of a new listing.</p>
+<h2 id="react-only-to-hodler-airdrops-in-python">React only to HODLer airdrops in Python</h2>
+<pre><code class="python">def on_message(msg):
+    if msg.get("type") != "announcement":
+        return
+    title = msg.get("title", "")
+    if title.startswith("Introducing ") and "HODLer Airdrops" in title:
+        print("HODLER AIRDROP", msg["symbols"], title)</code></pre>
+<p>The full message format is in <a href="messages">Messages</a>, and ready-to-run clients are in <a href="code-examples">Code examples</a>.</p>
+<h2 id="questions">Questions</h2>
+<details>
+<summary>Does this alert help me receive the airdrop?</summary>
+<p>No. Binance decides who gets the airdrop from past BNB holdings, so it is already settled when the announcement comes out. The alert is for trading the token.</p>
+</details>
+<details>
+<summary>Can I try it for free?</summary>
+<p>Yes. The speed trial is free for 7 days: it sends a signal the moment an announcement is detected, without the title. The titles are also free to read on our Telegram channel, <a href="https://t.me/Binance_Announcement_Feed">t.me/Binance_Announcement_Feed</a>.</p>
+</details>
+<div class="hint info">
+<p>We are an independent service, not affiliated with Binance. Nothing here is financial advice.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

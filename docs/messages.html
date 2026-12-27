@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message format of the Binance announcement feed | Binance Announcement Feed</title>
+<meta name="description" content="Every message the server sends, field by field.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/messages">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Message format of the Binance announcement feed | Binance Announcement Feed">
+<meta property="og:description" content="Every message the server sends, field by field.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/messages">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages" class="on" aria-current="page">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages" class="on" aria-current="page">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Messages</h1>
+<p class="lead">Every message the server sends, field by field.</p>
+<p>Each message is one JSON object in a text frame. Its <code>type</code> tells you what it is.</p>
+<div class="scroll"><table><thead><tr><th>Type</th><th>When</th><th>What to do</th></tr></thead><tbody><tr><td><code>announcement</code></td><td>Binance published something</td><td>Use it</td></tr><tr><td><code>keepalive</code></td><td>Once an hour</td><td>Nothing</td></tr><tr><td><code>expired</code></td><td>Your token has run out</td><td>Stop reconnecting, then renew</td></tr></tbody></table></div>
+<h2 id="announcement">Announcement</h2>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Binance Will Delist ALPACA, PDA, VIB, WING on 2025-05-02",
+  "symbols": ["ALPACA", "PDA", "VIB", "WING"]
+}</code></pre>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>type</code></td><td>string</td><td>Always <code>"announcement"</code></td></tr><tr><td><code>title</code></td><td>string</td><td>The title, exactly as Binance wrote it</td></tr><tr><td><code>symbols</code></td><td>list of strings</td><td>The coins the announcement is about, without <code>USDT</code>. Empty (<code>[]</code>) when it is not a listing, a delisting or another event we track</td></tr></tbody></table></div>
+<div class="hint info">
+<p><code>symbols</code> does not say whether the news is good or bad for a coin. A title that both adds and removes a tag puts all its coins in the same list, so read the title before you pick a side.</p>
+</div>
+<p>An announcement is normally delivered once. If a repeat would make you trade twice, skip a <code>title</code> you have already seen.</p>
+<h3 id="on-the-speed-trial">On the speed trial</h3>
+<p>The message carries no title and no symbols, only the signal:</p>
+<pre><code class="json">{"type": "announcement"}</code></pre>
+<h2 id="keepalive">Keepalive</h2>
+<pre><code class="json">{"type": "keepalive", "ts": 1776661200556871234}</code></pre>
+<p>Sent once an hour, to every connection at the same time. No reply needed. <code>ts</code> is in nanoseconds since the epoch.</p>
+<h2 id="expired">Expired</h2>
+<pre><code class="json">{"type": "expired"}</code></pre>
+<p>Sent when your token has passed its expiry date, right before the server closes your connection. Reconnecting will fail until the token is renewed, so stop your reconnect loop and contact <a href="https://t.me/BinanceAnnouncementFeed">@BinanceAnnouncementFeed</a>.</p>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

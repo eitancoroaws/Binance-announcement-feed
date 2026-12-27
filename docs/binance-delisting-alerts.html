@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binance delisting alerts by WebSocket | Binance Announcement Feed</title>
+<meta name="description" content="Binance spot, futures and margin delisting alerts by WebSocket.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/binance-delisting-alerts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binance delisting alerts by WebSocket | Binance Announcement Feed">
+<meta property="og:description" content="Binance spot, futures and margin delisting alerts by WebSocket.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/binance-delisting-alerts">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts" class="on" aria-current="page">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts" class="on" aria-current="page">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Binance delisting alerts</h1>
+<p class="lead">Binance spot, futures and margin delisting alerts by WebSocket.</p>
+<p>Get a WebSocket message the moment Binance announces a delisting on spot, futures or margin, with every coin it is about.</p>
+<p class="btns"><a class="btn primary" href="https://t.me/BinanceAnnouncementFeed">Get a token</a> <a class="btn secondary" href="pricing">See the prices</a></p>
+<h2 id="what-you-receive">What you receive</h2>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Binance Will Delist GLMR, GNS, HEI, MOVR on 2026-12-22",
+  "symbols": ["GLMR", "GNS", "HEI", "MOVR"]
+}</code></pre>
+<h2 id="which-delisting-titles-to-look-for">Which delisting titles to look for</h2>
+<div class="scroll"><table><thead><tr><th>Market</th><th>Title</th><th>Symbols</th></tr></thead><tbody><tr><td>Spot</td><td>Binance Will Delist GLMR, GNS, HEI, MOVR on 2026-12-22</td><td><code>["GLMR", "GNS", "HEI", "MOVR"]</code></td></tr><tr><td>Futures</td><td>Binance Futures Will Delist Multiple USDⓈ-M Perpetual Contracts</td><td><code>["PNUT", "LYN", "GUA"]</code></td></tr><tr><td>Margin</td><td>Binance Margin And Loans Will Delist ADX, DCR, MBL and SC on 2026-12-18</td><td><code>["ADX", "DCR", "MBL", "SC"]</code></td></tr></tbody></table></div>
+<div class="hint success">
+<p><strong>"Multiple" titles are covered.</strong> When Binance writes only "Multiple" in a futures delisting title, the coins are inside the article. We read them there, so <code>symbols</code> still lists them.</p>
+</div>
+<h2 id="react-only-to-delistings-in-python">React only to delistings in Python</h2>
+<pre><code class="python">def on_message(msg):
+    if msg.get("type") != "announcement":
+        return
+    title = msg.get("title", "")
+    if "Will Delist" in title and msg["symbols"]:
+        if title.startswith("Binance Futures"):
+            market = "futures"
+        elif title.startswith("Binance Margin"):
+            market = "margin"
+        else:
+            market = "spot"
+        print("DELISTING", market, msg["symbols"], title)</code></pre>
+<p>The full message format is in <a href="messages">Messages</a>, and ready-to-run clients are in <a href="code-examples">Code examples</a>.</p>
+<h2 id="questions">Questions</h2>
+<details>
+<summary>Does a margin or futures delisting remove the coin from Binance?</summary>
+<p>No. It only ends margin or futures trading of that coin. The coin leaves Binance spot with a spot delisting, titled "Binance Will Delist ...".</p>
+</details>
+<details>
+<summary>What happens if a delisting is postponed?</summary>
+<p>Binance publishes a new announcement, and you receive it like any other.</p>
+</details>
+<details>
+<summary>Can I try it for free?</summary>
+<p>Yes. The speed trial is free for 7 days: it sends a signal the moment an announcement is detected, without the title. The titles are also free to read on our Telegram channel, <a href="https://t.me/Binance_Announcement_Feed">t.me/Binance_Announcement_Feed</a>.</p>
+</details>
+<div class="hint info">
+<p>We are an independent service, not affiliated with Binance. Nothing here is financial advice.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

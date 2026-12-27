@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binance futures launch alerts by WebSocket | Binance Announcement Feed</title>
+<meta name="description" content="New Binance Futures contract alerts by WebSocket, for bots and traders.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/binance-futures-launch-alerts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binance futures launch alerts by WebSocket | Binance Announcement Feed">
+<meta property="og:description" content="New Binance Futures contract alerts by WebSocket, for bots and traders.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/binance-futures-launch-alerts">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts" class="on" aria-current="page">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts" class="on" aria-current="page">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Binance futures launch alerts</h1>
+<p class="lead">New Binance Futures contract alerts by WebSocket, for bots and traders.</p>
+<p>Get a WebSocket message the moment Binance Futures announces a new perpetual contract, with the title and the coins it is about.</p>
+<p class="btns"><a class="btn primary" href="https://t.me/BinanceAnnouncementFeed">Get a token</a> <a class="btn secondary" href="pricing">See the prices</a></p>
+<h2 id="what-you-receive">What you receive</h2>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Binance Futures Will Launch USDⓈ-Margined MARSCOINUSDT Perpetual Contract (2026-09-01)",
+  "symbols": ["MARSCOIN"]
+}</code></pre>
+<p>The contract <code>MARSCOINUSDT</code> arrives as <code>MARSCOIN</code>, without <code>USDT</code>. A title with several contracts gives several symbols.</p>
+<h2 id="which-futures-titles-to-look-for">Which futures titles to look for</h2>
+<div class="scroll"><table><thead><tr><th>Title</th><th>Symbols</th></tr></thead><tbody><tr><td>Binance Futures Will Launch USDⓈ-Margined MARSCOINUSDT Perpetual Contract (2026-09-01)</td><td><code>["MARSCOIN"]</code></td></tr><tr><td>Binance Futures Will Launch USDⓈ-Margined PREDICTUSDT Perpetual Contract Pre-Market Trading (2026-10-25)</td><td><code>["PREDICT"]</code></td></tr><tr><td>Binance Futures Will Launch USDⓈ-Margined HYPEUSDC and TRXUSDC Perpetual Contracts (2026-11-11)</td><td><code>[]</code></td></tr><tr><td>Binance Futures Will Launch Multiple TradFi USDⓈ-Margined Perpetual Contracts (2026-12-17)</td><td><code>[]</code></td></tr></tbody></table></div>
+<p>The title is always sent. <code>symbols</code> is usually empty for contracts on stocks and other traditional assets ("TradFi"), and when a coin only gets an extra USDC contract.</p>
+<h2 id="react-only-to-futures-launches-in-python">React only to futures launches in Python</h2>
+<pre><code class="python">def on_message(msg):
+    if msg.get("type") != "announcement":
+        return
+    title = msg.get("title", "")
+    if title.startswith("Binance Futures Will Launch") and msg["symbols"]:
+        print("NEW PERPETUAL", msg["symbols"], title)</code></pre>
+<p>The full message format is in <a href="messages">Messages</a>, and ready-to-run clients are in <a href="code-examples">Code examples</a>.</p>
+<h2 id="questions">Questions</h2>
+<details>
+<summary>Can I trade the new contract on Binance right away?</summary>
+<p>Usually not. The announcement gives the time trading opens, which is often hours or days later. Until then the coin may already trade on Binance spot or on other exchanges.</p>
+</details>
+<details>
+<summary>Can I try it for free?</summary>
+<p>Yes. The speed trial is free for 7 days: it sends a signal the moment an announcement is detected, without the title. The titles are also free to read on our Telegram channel, <a href="https://t.me/Binance_Announcement_Feed">t.me/Binance_Announcement_Feed</a>.</p>
+</details>
+<div class="hint info">
+<p>We are an independent service, not affiliated with Binance. Nothing here is financial advice.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

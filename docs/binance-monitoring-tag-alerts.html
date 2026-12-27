@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binance Monitoring Tag alerts by WebSocket | Binance Announcement Feed</title>
+<meta name="description" content="Binance Monitoring Tag and Seed Tag changes by WebSocket.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/binance-monitoring-tag-alerts">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binance Monitoring Tag alerts by WebSocket | Binance Announcement Feed">
+<meta property="og:description" content="Binance Monitoring Tag and Seed Tag changes by WebSocket.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/binance-monitoring-tag-alerts">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts" class="on" aria-current="page">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts" class="on" aria-current="page">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Binance monitoring tag alerts</h1>
+<p class="lead">Binance Monitoring Tag and Seed Tag changes by WebSocket.</p>
+<p>Get a WebSocket message the moment Binance adds or removes a Monitoring Tag or a Seed Tag, with all the coins in the title.</p>
+<p class="btns"><a class="btn primary" href="https://t.me/BinanceAnnouncementFeed">Get a token</a> <a class="btn secondary" href="pricing">See the prices</a></p>
+<h2 id="what-you-receive">What you receive</h2>
+<pre><code class="json">{
+  "type": "announcement",
+  "title": "Binance Will Extend the Monitoring Tag to Include BANK, INIT, MITO, ONE, THE &amp; ZIL, Remove the Seed Tag for MORPHO &amp; HYPE on 2026-11-20",
+  "symbols": ["BANK", "INIT", "MITO", "ONE", "THE", "ZIL", "MORPHO", "HYPE"]
+}</code></pre>
+<div class="hint warning">
+<p><strong>One title can hold good and bad news.</strong> Here six coins get a tag and two lose one, and all eight are in the same <code>symbols</code> list. Read the title to know which is which.</p>
+</div>
+<h2 id="what-the-tags-mean">What the tags mean</h2>
+<div class="scroll"><table><thead><tr><th>Tag</th><th>Meaning</th></tr></thead><tbody><tr><td>Monitoring Tag</td><td>Binance sees higher risk in the coin and reviews it regularly. It can be delisted.</td></tr><tr><td>Seed Tag</td><td>A newer project that may be more volatile than other listed coins.</td></tr></tbody></table></div>
+<h2 id="split-the-coins-by-side-in-python">Split the coins by side in Python</h2>
+<pre><code class="python">import re
+
+def on_message(msg):
+    if msg.get("type") != "announcement":
+        return
+    title = msg.get("title", "")
+    if "Monitoring Tag" not in title:
+        return
+    added, _, removed = title.partition("Remove")
+    def coins(part):
+        words = re.findall(r"[^\s,&amp;]+", part)
+        return [s for s in msg["symbols"] if s in words]
+    print("TAG ADDED", coins(added), "TAG REMOVED", coins(removed))</code></pre>
+<p>The full message format is in <a href="messages">Messages</a>, and ready-to-run clients are in <a href="code-examples">Code examples</a>.</p>
+<h2 id="questions">Questions</h2>
+<details>
+<summary>Is a Monitoring Tag a delisting?</summary>
+<p>No. The coin keeps trading. It is a warning that Binance may delist it if it no longer meets the listing criteria.</p>
+</details>
+<details>
+<summary>Can I try it for free?</summary>
+<p>Yes. The speed trial is free for 7 days: it sends a signal the moment an announcement is detected, without the title. The titles are also free to read on our Telegram channel, <a href="https://t.me/Binance_Announcement_Feed">t.me/Binance_Announcement_Feed</a>.</p>
+</details>
+<div class="hint info">
+<p>We are an independent service, not affiliated with Binance. Nothing here is financial advice.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binance announcement WebSocket code: Python, C++, Node.js, Go, Rust, Java | Binance Announcement Feed</title>
+<meta name="description" content="Sample clients in six languages.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/code-examples">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Binance announcement WebSocket code: Python, C++, Node.js, Go, Rust, Java | Binance Announcement Feed">
+<meta property="og:description" content="Sample clients in six languages.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/code-examples">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples" class="on" aria-current="page">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples" class="on" aria-current="page">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>Code examples</h1>
+<p class="lead">Sample clients in six languages.</p>
+<p>Replace <code>YOUR_TOKEN</code> with your token. Every example does the same three things: connect, send the token as the first message, then print the title and the symbols of each announcement.</p>
+<h2 id="python">Python</h2>
+<pre><code class="python"># pip install websockets
+import asyncio, json, ssl, websockets
+
+URL, TOKEN = "wss://52.197.167.76:8765", "YOUR_TOKEN"
+
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE          # raw IP endpoint
+
+async def main():
+    async with websockets.connect(URL, ssl=ctx,
+                                  ping_interval=None) as ws:   # server does not answer PING
+        await ws.send(TOKEN)
+        async for raw in ws:
+            msg = json.loads(raw)
+            if msg["type"] != "announcement":
+                continue                 # keepalive / expired
+            print(msg.get("title"), msg.get("symbols"))
+
+asyncio.run(main())</code></pre>
+<h2 id="c">C++</h2>
+<pre><code class="cpp">// Boost.Beast (1.70+) + nlohmann/json
+//   g++ -std=c++17 feed.cpp -o feed -lssl -lcrypto -lpthread
+#include &lt;boost/beast/core.hpp&gt;
+#include &lt;boost/beast/ssl.hpp&gt;
+#include &lt;boost/beast/websocket.hpp&gt;
+#include &lt;boost/beast/websocket/ssl.hpp&gt;
+#include &lt;boost/asio/ssl.hpp&gt;
+#include &lt;nlohmann/json.hpp&gt;
+#include &lt;chrono&gt;
+#include &lt;iostream&gt;
+
+namespace beast     = boost::beast;
+namespace websocket = beast::websocket;
+namespace net       = boost::asio;
+namespace ssl       = boost::asio::ssl;
+using tcp  = net::ip::tcp;
+using json = nlohmann::json;
+
+int main() {
+    net::io_context ioc;
+    ssl::context ctx(ssl::context::tlsv12_client);
+    ctx.set_verify_mode(ssl::verify_none);        // raw IP endpoint
+
+    websocket::stream&lt;beast::ssl_stream&lt;beast::tcp_stream&gt;&gt; ws(ioc, ctx);
+    beast::get_lowest_layer(ws).connect(
+        tcp::resolver(ioc).resolve("52.197.167.76", "8765"));
+    ws.next_layer().handshake(ssl::stream_base::client);
+
+    // The server never answers PING frames: no keep-alive pings, no idle timeout.
+    websocket::stream_base::timeout opt{};
+    opt.handshake_timeout = std::chrono::seconds(10);
+    opt.idle_timeout      = websocket::stream_base::none();
+    opt.keep_alive_pings  = false;
+    ws.set_option(opt);
+
+    ws.handshake("52.197.167.76:8765", "/");
+    ws.text(true);
+    ws.write(net::buffer(std::string("YOUR_TOKEN")));
+
+    beast::flat_buffer buf;
+    for (;;) {
+        buf.clear();
+        ws.read(buf);
+        json msg = json::parse(beast::buffers_to_string(buf.data()), nullptr, false);
+        if (msg.is_discarded() || msg.value("type", "") != "announcement") continue;  // keepalive / expired
+        std::cout &lt;&lt; msg.value("title", "") &lt;&lt; " " &lt;&lt; msg.value("symbols", json::array()) &lt;&lt; std::endl;
+    }
+}</code></pre>
+<h2 id="node-js">Node.js</h2>
+<pre><code class="javascript">// npm install ws
+const WebSocket = require("ws");
+
+const ws = new WebSocket("wss://52.197.167.76:8765", {
+  rejectUnauthorized: false,   // raw IP endpoint
+});
+
+ws.on("open", () =&gt; ws.send("YOUR_TOKEN"));
+
+ws.on("message", (raw) =&gt; {
+  const msg = JSON.parse(raw);
+  if (msg.type !== "announcement") return;   // keepalive / expired
+  console.log(msg.title, msg.symbols);
+});
+
+ws.on("close", () =&gt; console.log("disconnected"));</code></pre>
+<h2 id="go">Go</h2>
+<pre><code class="go">// go get github.com/gorilla/websocket
+package main
+
+import (
+	"crypto/tls"
+	"encoding/json"
+	"fmt"
+
+	"github.com/gorilla/websocket"
+)
+
+type message struct {
+	Type    string   `json:"type"`
+	Title   string   `json:"title"`
+	Symbols []string `json:"symbols"`
+}
+
+func main() {
+	d := websocket.Dialer{
+		TLSClientConfig: &amp;tls.Config{InsecureSkipVerify: true}, // raw IP endpoint
+	}
+	c, _, err := d.Dial("wss://52.197.167.76:8765", nil)
+	if err != nil {
+		panic(err)
+	}
+	defer c.Close()
+
+	if err := c.WriteMessage(websocket.TextMessage, []byte("YOUR_TOKEN")); err != nil {
+		panic(err)
+	}
+
+	for {
+		_, raw, err := c.ReadMessage()
+		if err != nil {
+			panic(err)
+		}
+		var msg message
+		if json.Unmarshal(raw, &amp;msg) != nil || msg.Type != "announcement" {
+			continue // keepalive / expired
+		}
+		fmt.Println(msg.Title, msg.Symbols)
+	}
+}</code></pre>
+<h2 id="rust">Rust</h2>
+<pre><code class="rust">// tungstenite = { version = "0.21", features = ["native-tls"] }
+// native-tls   = "0.2"
+// serde_json   = "1"
+use native_tls::TlsConnector;
+use serde_json::Value;
+use tungstenite::client::IntoClientRequest;
+use tungstenite::{client_tls_with_config, Connector, Message};
+
+fn main() {
+    let connector = TlsConnector::builder()
+        .danger_accept_invalid_certs(true)      // raw IP endpoint
+        .danger_accept_invalid_hostnames(true)
+        .build()
+        .unwrap();
+
+    let req = "wss://52.197.167.76:8765".into_client_request().unwrap();
+    let tcp = std::net::TcpStream::connect("52.197.167.76:8765").unwrap();
+    let (mut ws, _) =
+        client_tls_with_config(req, tcp, None, Some(Connector::NativeTls(connector))).unwrap();
+
+    ws.send(Message::Text("YOUR_TOKEN".into())).unwrap();
+
+    loop {
+        let raw = match ws.read().unwrap() {
+            Message::Text(t) =&gt; t,
+            _ =&gt; continue,
+        };
+        let msg: Value = serde_json::from_str(&amp;raw).unwrap_or(Value::Null);
+        if msg["type"] != "announcement" {
+            continue;                           // keepalive / expired
+        }
+        println!("{} {}", msg["title"], msg["symbols"]);
+    }
+}</code></pre>
+<h2 id="java">Java</h2>
+<pre><code class="java">// org.java-websocket:Java-WebSocket  +  org.json:json
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONObject;
+
+import javax.net.ssl.*;
+import java.net.URI;
+import java.security.cert.X509Certificate;
+
+public class FeedClient extends WebSocketClient {
+
+    public FeedClient(URI uri) { super(uri); setConnectionLostTimeout(0); }
+    
+    @Override protected void onSetSSLParameters(SSLParameters p) {}   // raw IP endpoint
+
+    @Override public void onOpen(ServerHandshake h) { send("YOUR_TOKEN"); }
+
+    @Override public void onMessage(String raw) {
+        JSONObject msg = new JSONObject(raw);
+        if (!"announcement".equals(msg.optString("type"))) return;   // keepalive / expired
+        System.out.println(msg.optString("title") + " " + msg.optJSONArray("symbols"));
+    }
+
+    @Override public void onClose(int code, String reason, boolean remote) {
+        System.out.println("disconnected");
+    }
+
+    @Override public void onError(Exception e) { e.printStackTrace(); }
+
+    public static void main(String[] args) throws Exception {
+        FeedClient client = new FeedClient(new URI("wss://52.197.167.76:8765"));
+
+        SSLContext ctx = SSLContext.getInstance("TLS");          // raw IP endpoint
+        ctx.init(null, new TrustManager[]{ new X509TrustManager() {
+            public void checkClientTrusted(X509Certificate[] c, String a) {}
+            public void checkServerTrusted(X509Certificate[] c, String a) {}
+            public X509Certificate[] getAcceptedIssuers() { return new X509Certificate[0]; }
+        }}, null);
+        client.setSocketFactory(ctx.getSocketFactory());
+
+        client.connect();
+    }
+}</code></pre>
+<div class="hint warning">
+<p>These examples stop at the first disconnect. For production, put the connection in a reconnect loop that waits longer after each failed try, as described in <a href="connection-rules#reconnecting">Connection rules</a>.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>

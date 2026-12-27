@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: Binance announcement WebSocket feed | Binance Announcement Feed</title>
+<meta name="description" content="Short answers to the usual questions.">
+<link rel="canonical" href="https://eitancoroaws.github.io/Binance-announcement-feed/faq">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAQ: Binance announcement WebSocket feed | Binance Announcement Feed">
+<meta property="og:description" content="Short answers to the usual questions.">
+<meta property="og:url" content="https://eitancoroaws.github.io/Binance-announcement-feed/faq">
+<meta property="og:image" content="https://eitancoroaws.github.io/Binance-announcement-feed/feed-cover-dark.webp">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.png" alt="" width="32" height="32">Binance Announcement Feed</a><span class="top"><a href="https://github.com/eitancoroaws/Binance-announcement-feed">GitHub</a><a href="https://t.me/Binance_Announcement_Feed">Free Telegram channel</a></span></header>
+<div class="wrap">
+<details class="menu"><summary>Menu</summary><nav><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq" class="on" aria-current="page">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav></details>
+<nav class="side"><a href="./">Overview</a><a href="pricing">Pricing</a><a href="quick-start">Quick start</a><a href="code-examples">Code examples</a><a href="messages">Messages</a><a href="connection-rules">Connection rules</a><a href="faq" class="on" aria-current="page">FAQ</a><a href="disclaimer">Disclaimer</a><b>Alerts by type</b><a href="binance-listing-alerts">Listing alerts</a><a href="binance-futures-launch-alerts">Futures launch alerts</a><a href="binance-delisting-alerts">Delisting alerts</a><a href="binance-monitoring-tag-alerts">Monitoring tag alerts</a><a href="binance-hodler-airdrop-alerts">HODLer airdrop alerts</a></nav>
+<main>
+
+<h1>FAQ</h1>
+<p class="lead">Short answers to the usual questions.</p>
+<details>
+<summary>What VPS should I take?</summary>
+<p>For fastest results we recommend zone ID <strong>apne1-az4</strong> from AWS (Tokyo).</p>
+</details>
+<details>
+<summary>What is the latency?</summary>
+<p>It depends on the VPS you take. The one we recommend above has 1-3 ms latency.</p>
+</details>
+<details>
+<summary>What WebSocket library should I use?</summary>
+<p>Any standard library works. Turn off its automatic ping (<code>ping_interval=None</code> in Python <code>websockets</code>), because the server does not answer PING frames.</p>
+</details>
+<details>
+<summary>How do I tell an announcement from the other messages?</summary>
+<p>By its <code>type</code>: an announcement has <code>"type": "announcement"</code>. The server's own messages are <code>keepalive</code> and <code>expired</code>. See <a href="messages">Messages</a>.</p>
+</details>
+<details>
+<summary>Can I connect from several IPs at the same time?</summary>
+<p>No, just 1 IP per token. You may open up to 2 connections from that one IP.</p>
+</details>
+<details>
+<summary>Can I share my token?</summary>
+<p>No. A token works from a single IP only, and sharing it ends your access with no refund.</p>
+</details>
+<details>
+<summary>Is the feed available 24/7?</summary>
+<p>Yes, except while the code is being updated.</p>
+</details>
+<div class="hint info">
+<p>Any other question? Contact <a href="https://t.me/BinanceAnnouncementFeed">@BinanceAnnouncementFeed</a> on Telegram.</p>
+</div>
+</main>
+</div>
+<footer>Independent service, not affiliated with, endorsed by or connected to Binance. Nothing here is financial advice.</footer>
+</body>
+</html>
